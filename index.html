@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Skydive — NOT OFFICIAL | PC &amp; Android</title>
+  <meta name="description" content="NOT OFFICIAL — nieoficjalny projekt stworzony przez Kubol1627 za pomocą Google Antigravity i Gemini. Pobierz na Windows (.exe) i Android (.apk)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #131314;
+      --surface: #1e1f20;
+      --surface-hover: #282a2c;
+      --surface-strong: #333537;
+      --border: rgba(255, 255, 255, 0.06);
+      --text: #e3e3e3;
+      --text-secondary: #c4c7c5;
+      --text-muted: #8e918f;
+      --accent: #a8c7fa;
+      --accent-hover: #c2d7ff;
+      --accent-on: #062e6f;
+      --tonal-bg: #282a2c;
+      --tonal-hover: #333537;
+      --gemini-gradient: linear-gradient(74deg, #4285f4 0%, #9b72cb 45%, #d96570 100%);
+      --radius-pill: 999px;
+      --radius-xl: 28px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Animated Gemini bottom-edge glow (fixed background layer) */
+    .gemini-glow {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 200px;
+      display: flex;
+      justify-content: center;
+      filter: blur(45px);
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .gemini-glow .blob {
+      position: absolute;
+      bottom: -60px;
+      border-radius: 50%;
+      opacity: 0.72;
+      mix-blend-mode: screen;
+    }
+
+    .gemini-glow .blob-1 {
+      width: 450px;
+      height: 160px;
+      background: #1a73e8;
+      animation: geminiGlowPulse 3s infinite alternate ease-in-out;
+    }
+
+    .gemini-glow .blob-2 {
+      width: 350px;
+      height: 140px;
+      background: #9b72cb;
+      animation: geminiGlowPulse 2.2s infinite alternate-reverse ease-in-out;
+    }
+
+    .gemini-glow .blob-3 {
+      width: 280px;
+      height: 120px;
+      background: #4285f4;
+      animation: geminiGlowPulse 2.7s infinite alternate ease-in-out;
+    }
+
+    @keyframes geminiGlowPulse {
+      0% {
+        transform: translateX(-40px) scaleY(0.8) scaleX(0.95);
+      }
+      100% {
+        transform: translateX(40px) scaleY(1.4) scaleX(1.1);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gemini-glow .blob {
+        animation: none;
+      }
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: "Outfit", "Inter", "Segoe UI", sans-serif;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* Top Bar — pure flat Gemini header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: rgba(19, 19, 20, 0.92);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      height: 64px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: "Outfit", "Inter", sans-serif;
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .not-official-chip {
+      font-family: "Inter", sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .nav a:hover {
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    /* Layout Container */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px 96px;
+    }
+
+    /* Hero — Gemini greeting style */
+    .hero {
+      padding: 84px 0 64px;
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .spark-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 6.2vw, 60px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .gemini-gradient {
+      background: var(--gemini-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-family: "Outfit", "Inter", sans-serif;
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 400;
+      color: #444746;
+      color: var(--text-muted);
+      line-height: 1.25;
+      margin-bottom: 28px;
+    }
+
+    .hero-desc {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin-bottom: 24px;
+    }
+
+    .hero-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      background-color: var(--surface);
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 34px;
+    }
+
+    .hero-credit strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-credit .sep {
+      color: var(--text-muted);
+    }
+
+    /* Gemini-style Prompt Action Bar */
+    .action-bar {
+      background-color: var(--surface);
+      border-radius: var(--radius-xl);
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .action-bar-label {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      padding-left: 8px;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 0;
+      cursor: pointer;
+      transition: background-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-on);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-tonal {
+      background-color: var(--tonal-bg);
+      color: var(--text);
+    }
+
+    .btn-tonal:hover {
+      background-color: var(--tonal-hover);
+    }
+
+    /* Sections */
+    section {
+      padding-top: 72px;
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(24px, 3.2vw, 32px);
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 600px;
+    }
+
+    /* Download Grid — calm flat #1e1f20 cards */
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .dl-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      transition: background-color 0.18s ease;
+    }
+
+    .dl-card:hover {
+      background-color: #232527;
+    }
+
+    .dl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .dl-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--surface-hover);
+      display: grid;
+      place-items: center;
+      color: var(--text);
+    }
+
+    .dl-version {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background-color: var(--bg);
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .dl-card h3 {
+      font-size: 21px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .dl-card p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .spec-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background-color: var(--bg);
+      padding: 5px 10px;
+      border-radius: 10px;
+    }
+
+    .dl-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 13px 20px;
+    }
+
+    .dl-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .dl-note code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background-color: var(--bg);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    /* Features Grid — authentic Gemini prompt-suggestion style cards */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .feature-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      min-height: 176px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: background-color 0.18s ease;
+    }
+
+    .feature-card:hover {
+      background-color: var(--surface-hover);
+    }
+
+    .feature-card h3 {
+      font-size: 16.5px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 13.8px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .feature-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--bg);
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+      align-self: flex-end;
+    }
+
+    /* Install Guide — clean flat Google tabs & steps */
+    .guide-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background-color: var(--bg);
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 0;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background-color: var(--surface-hover);
+      color: var(--accent);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .steps {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg);
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: var(--surface-hover);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step h4 {
+      font-family: "Outfit", "Inter", sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .step p {
+      font-size: 13.8px;
+      color: var(--text-secondary);
+    }
+
+    .step code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--accent);
+      background-color: var(--surface);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .quiet-note {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface-hover);
+      font-size: 13.2px;
+      color: var(--text-secondary);
+    }
+
+    .quiet-note strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* About / Author Box */
+    .about-strip {
+      margin-top: 72px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .about-strip h3 {
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+
+    .about-strip p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 36px 24px 48px;
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-credit {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .footer-disclaimer {
+      max-width: 780px;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    /* Subtle entrance */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .download-grid {
+        grid-template-columns: 1fr;
+      }
+      .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 580px) {
+      .topbar-inner {
+        padding: 0 16px;
+      }
+      .nav {
+        display: none;
+      }
+      main {
+        padding: 0 16px 72px;
+      }
+      .hero {
+        padding: 52px 0 40px;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .dl-card,
+      .guide-card,
+      .about-strip {
+        padding: 20px;
+      }
+      .action-bar {
+        padding: 14px;
+      }
+      .action-bar-label {
+        padding-left: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Gemini bottom-edge animated glow background -->
+  <div class="gemini-glow" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Minimal Gemini-style Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <svg class="spark-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2C12.7 7.1 16.9 11.3 22 12C16.9 12.7 12.7 16.9 12 22C11.3 16.9 7.1 12.7 2 12C7.1 11.3 11.3 7.1 12 2Z" fill="url(#geminiSparkNav)"/>
+          <defs>
+            <linearGradient id="geminiSparkNav" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4285F4"/>
+              <stop offset="48%" stop-color="#9B72CB"/>
+              <stop offset="100%" stop-color="#D96570"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>Google Skydive</span>
+        <span class="not-official-chip">NOT OFFICIAL</span>
+      </a>
+
+      <nav class="nav" aria-label="Nawigacja">
+        <a href="#pobierz">Pobierz</a>
+        <a href="#funkcje">Funkcje</a>
+        <a href="#instalacja">Instalacja</a>
+        <a href="#o-projekcie">O projekcie</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero" style="padding-top: 76px;">
+      <div class="hero-eyebrow">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2C12.7 7.1 16.9 11.3 22 12C16.9 12.7 12.7 16.9 12 22C11.3 16.9 7.1 12.7 2 12C7.1 11.3 11.3 7.1 12 2Z" fill="url(#geminiSparkHero)"/>
+          <defs>
+            <linearGradient id="geminiSparkHero" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4285F4"/>
+              <stop offset="48%" stop-color="#9B72CB"/>
+              <stop offset="100%" stop-color="#D96570"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>NOT OFFICIAL — nieoficjalny projekt społecznościowy, niezwiązany z Google LLC</span>
+      </div>
+
+      <h1>
+        <span class="gemini-gradient">Google Skydive</span>
+      </h1>
+      <p class="hero-subtitle">Asystent AI na żywo dla Windowsa i Androida.</p>
+
+      <p class="hero-desc">
+        Lekka, pływająca kopuła na komputerze z podglądem ekranu i rozmową głosową oraz aplikacja mobilna na telefon — połączone jednym kontem Google z dwustronną synchronizacją czatów, personalizacji AI i szyfrowanych kluczy API.
+      </p>
+
+      <div class="hero-credit">
+        <span>Stworzone przez <strong>Kubol1627</strong> za pomocą <strong>Google Antigravity</strong> i <strong>Gemini</strong></span>
+      </div>
+
+      <!-- Gemini-inspired clean prompt-bar download switcher -->
+      <div class="action-bar">
+        <span class="action-bar-label">Wybierz wersję do pobrania</span>
+        <div class="action-buttons">
+          <a href="#pobierz" class="btn btn-primary">Pobierz na Windows (.exe)</a>
+          <a href="#pobierz" class="btn btn-tonal">Pobierz na Androida (.apk)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="pobierz" class="fade-in">
+      <div class="section-header">
+        <h2>Pobierz aplikację</h2>
+        <p>Obie wersje łączą się przez to samo konto Google (Firebase Auth &amp; Firestore).</p>
+      </div>
+
+      <div class="download-grid">
+        <!-- Windows PC -->
+        <article class="dl-card">
+          <div>
+            <div class="dl-head">
+              <div class="dl-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3 5.5L10.5 4.5V11.5H3V5.5ZM11.5 4.35L21 3V11.5H11.5V4.35ZM3 12.5H10.5V19.5L3 18.5V12.5ZM11.5 12.5H21V21L11.5 19.65V12.5Z"/>
+                </svg>
+              </div>
+              <span class="dl-version">v1.8.0 • Windows</span>
+            </div>
+
+            <h3>Windows (PC)</h3>
+            <p>
+              Pływająca kopuła u góry ekranu w trybie okienkowym (bez okna konsoli), wybudzanie „Hej Google”, panel Historii czatów, podgląd ekranu i globalny STOP pod F8.
+            </p>
+
+            <div class="specs">
+              <span class="spec-pill">GoogleSkydive.exe</span>
+              <span class="spec-pill">Windows 10/11 64-bit</span>
+              <span class="spec-pill">~57,6 MB</span>
+              <span class="spec-pill">Bez CMD</span>
+            </div>
+          </div>
+
+          <div class="dl-footer">
+            <a id="dl-win" href="../dist/GoogleSkydive.exe" download="GoogleSkydive.exe" class="btn btn-primary btn-full">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Pobierz GoogleSkydive.exe
+            </a>
+            <div class="dl-note">Ze źródeł: uruchom <code>start.bat</code> (działa bez blokad Smart App Control).</div>
+          </div>
+        </article>
+
+        <!-- Android APK -->
+        <article class="dl-card">
+          <div>
+            <div class="dl-head">
+              <div class="dl-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.04 10.95 2.5 13.43 2.5 16.3h19c0-2.87-1.54-5.35-3.9-6.82zM8.5 14a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+                </svg>
+              </div>
+              <span class="dl-version">v1.2.0 • Android</span>
+            </div>
+
+            <h3>Android (Telefon)</h3>
+            <p>
+              Uniwersalna paczka APK na fizyczne telefony i emulatory — streaming odpowiedzi Gemini SSE, tryb głosowy (STT + TTS), historia z PC oraz szyfrowane klucze API.
+            </p>
+
+            <div class="specs">
+              <span class="spec-pill">GoogleSkydive-debug.apk</span>
+              <span class="spec-pill">arm64-v8a / armeabi-v7a / x86_64</span>
+              <span class="spec-pill">Android 8.0+</span>
+              <span class="spec-pill">~21,7 MB</span>
+            </div>
+          </div>
+
+          <div class="dl-footer">
+            <a id="dl-apk" href="../android_app/dist/GoogleSkydive-debug.apk" download="GoogleSkydive-debug.apk" class="btn btn-primary btn-full">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Pobierz GoogleSkydive-debug.apk
+            </a>
+            <div class="dl-note">Pojedyncza paczka uniwersalna (nie split APK) z własną ikoną aplikacji.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Features Section (Gemini suggestion-card style) -->
+    <section id="funkcje" class="fade-in">
+      <div class="section-header">
+        <h2>Najważniejsze funkcje</h2>
+        <p>Spójne doświadczenie na komputerze i smartfonie.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div>
+            <h3>Logowanie przez Google</h3>
+            <p>Wspólny identyfikator UID Firebase Auth na PC (Firebase Web SDK) i Androidzie (Credential Manager).</p>
+          </div>
+          <div class="feature-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div>
+            <h3>Sync historii czatów</h3>
+            <p>Dwustronna synchronizacja rozmów PC ↔ Android w Firestore z bezpiecznym scalaniem wiadomości i kolejką offline.</p>
+          </div>
+          <div class="feature-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div>
+            <h3>Personalizacja AI</h3>
+            <p>Nazwa asystenta, system prompt, ton i styl głosu synchronizują się automatycznie między komputerem a telefonem.</p>
+          </div>
+          <div class="feature-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div>
+            <h3>Tryb głosowy i streaming</h3>
+            <p>Rozmowa głosowa na żywo na PC i Androidzie (STT + TTS), szybki streaming SSE odpowiedzi oraz przycisk STOP / ANULUJ.</p>
+          </div>
+          <div class="feature-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div>
+            <h3>Szyfrowany sejf kluczy</h3>
+            <p>Klucze Gemini, Groq, OpenAI i OpenRouter szyfrowane lokalnie (PBKDF2-HMAC-SHA256 + AES-256-GCM) — zero plaintextu w chmurze.</p>
+          </div>
+          <div class="feature-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div>
+            <h3>Podgląd ekranu i F8 STOP</h3>
+            <p>Na PC: podgląd ekranu, nakładka ze wskazówkami, tryb tylko podgląd, obsługa wielu dostawców oraz natychmiastowe przerwanie F8.</p>
+          </div>
+          <div class="feature-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Installation Guide -->
+    <section id="instalacja" class="fade-in">
+      <div class="section-header">
+        <h2>Instrukcja instalacji</h2>
+        <p>Krótki przewodnik konfiguracji na Androidzie, Windowsie i w chmurze.</p>
+      </div>
+
+      <div class="guide-card">
+        <div class="tabs" role="tablist" aria-label="Instrukcja według platformy">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="android">Android (.apk)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="windows">Windows (.exe / .bat)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="sync">Synchronizacja (Firestore)</button>
+        </div>
+
+        <div id="tab-android" class="tab-panel active" role="tabpanel">
+          <ol class="steps">
+            <li class="step">
+              <span class="step-num">1</span>
+              <div>
+                <h4>Pobierz plik APK</h4>
+                <p>Pobierz uniwersalną paczkę <code>GoogleSkydive-debug.apk</code> (obsługuje telefony <code>arm64-v8a</code>, <code>armeabi-v7a</code> oraz emulatory <code>x86_64</code>).</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num">2</span>
+              <div>
+                <h4>Zezwól na instalację z nieznanych źródeł</h4>
+                <p>Otwórz pobrany plik. Gdy system poprosi o uprawnienie, włącz <strong>Zezwalaj z tego źródła</strong> dla przeglądarki lub Menedżera plików i zainstaluj aplikację.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num">3</span>
+              <div>
+                <h4>Zaloguj się i przyznaj mikrofon</h4>
+                <p>Otwórz ikonę <strong>Google Skydive</strong>, zaloguj się kontem Google i zezwól na <code>RECORD_AUDIO</code>, aby korzystać z rozmowy głosowej.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="quiet-note">
+            <strong>Informacja:</strong> Ponieważ to nieoficjalna paczka spoza Google Play, Play Protect może wyświetlić komunikat bezpieczeństwa — wybierz <em>Więcej szczegółów → Zainstaluj mimo to</em>.
+          </div>
+        </div>
+
+        <div id="tab-windows" class="tab-panel" role="tabpanel">
+          <ol class="steps">
+            <li class="step">
+              <span class="step-num">1</span>
+              <div>
+                <h4>Uruchom GoogleSkydive.exe</h4>
+                <p>Uruchom <code>GoogleSkydive.exe</code> (plik <code>.env</code> trzymaj obok). Aplikacja otworzy się bezpośrednio jako pływająca kopuła bez okna konsoli.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num">2</span>
+              <div>
+                <h4>SmartScreen / alternatywa ze źródeł</h4>
+                <p>Przy pierwszym starcie wybierz <strong>Więcej informacji → Uruchom mimo to</strong>. Jeśli Smart App Control blokuje niepodpisane <code>.exe</code>, uruchom aplikację przez <code>start.bat</code>.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num">3</span>
+              <div>
+                <h4>Menu kopuły i skrót F8</h4>
+                <p>Kliknij prawym przyciskiem myszy na kopułę, aby otworzyć Historię czatów, Konto Google, Personalizację i Klucze API. Klawisz <code>F8</code> (lub <code>2×Esc</code>) natychmiast zatrzymuje AI.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div id="tab-sync" class="tab-panel" role="tabpanel">
+          <ol class="steps">
+            <li class="step">
+              <span class="step-num">1</span>
+              <div>
+                <h4>To samo konto Google na PC i Androidzie</h4>
+                <p>Zaloguj się tym samym kontem Google w obu aplikacjach — obie łączą się z tym samym <code>UID</code> w Cloud Firestore.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num">2</span>
+              <div>
+                <h4>Automatyczny sync czatów i personalizacji</h4>
+                <p>Rozmowy (<code>users/{uid}/chats</code>) oraz nazwa bota, prompt, głos i motyw (<code>users/{uid}/profile/settings</code>) synchronizują się automatycznie w obie strony.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num">3</span>
+              <div>
+                <h4>Hasło sejfu kluczy API</h4>
+                <p>Ustaw to samo hasło szyfrowania (min. 4 znaki) na PC i telefonie, aby bezpiecznie synchronizować zaszyfrowane klucze API (<code>AES-256-GCM</code>).</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Project -->
+    <section id="o-projekcie" class="fade-in" style="padding-top: 0;">
+      <div class="about-strip">
+        <div>
+          <h3>O projekcie</h3>
+          <p>Stworzone przez <strong>Kubol1627</strong> za pomocą <strong>Google Antigravity</strong> i <strong>Gemini</strong>.</p>
+        </div>
+        <span class="not-official-chip">NOT OFFICIAL • Projekt społecznościowy</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Gemini-style Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <span class="footer-credit">Stworzone przez Kubol1627 za pomocą Google Antigravity i Gemini</span>
+        <span class="not-official-chip">NOT OFFICIAL</span>
+      </div>
+      <p class="footer-disclaimer">
+        NOT OFFICIAL — nieoficjalny projekt stworzony przez społeczność, niezwiązany z Google LLC ani przez niego nieautoryzowany.
+        Nazwy „Google”, „Gemini” i „Android” są znakami towarowymi należącymi do Google LLC.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Konfiguracja linków pod GitHub Releases (zostaw puste "" dla lokalnych plików w ../dist/)
+    const DOWNLOAD_CONFIG = {
+      windowsExeUrl: "",
+      androidApkUrl: ""
+    };
+
+    (function applyDownloadUrls() {
+      const winBtn = document.getElementById("dl-win");
+      const apkBtn = document.getElementById("dl-apk");
+      if (DOWNLOAD_CONFIG.windowsExeUrl) winBtn.href = DOWNLOAD_CONFIG.windowsExeUrl;
+      if (DOWNLOAD_CONFIG.androidApkUrl) apkBtn.href = DOWNLOAD_CONFIG.androidApkUrl;
+    })();
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-selected", b === btn ? "true" : "false");
+        });
+        document.querySelectorAll(".tab-panel").forEach((panel) => {
+          panel.classList.toggle("active", panel.id === "tab-" + target);
+        });
+      });
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll(".fade-in").forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
